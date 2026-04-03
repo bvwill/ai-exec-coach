@@ -4,6 +4,10 @@
 .coach/sessions/*.md
 !.coach/sessions/.gitkeep
 
+# Credentials
+scripts/.env
+.env
+
 # macOS
 .DS_Store
 

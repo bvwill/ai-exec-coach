@@ -43,6 +43,8 @@ ai-exec-coach/
 ├── onboarding.md                  # 15-minute setup interview
 ├── frameworks.md                  # 5 coaching frameworks reference
 ├── voice.md                       # Coaching communication style
+├── scripts/
+│   └── google-calendar.sh        # Google Calendar integration (optional)
 ├── .coach/                        # Your coaching memory (grows over time)
 │   ├── profile.md                 # Your identity, goals, data sources
 │   ├── patterns.md                # Behavioral patterns observed
@@ -100,21 +102,24 @@ The coach works without any data sources. It works *better* with them. Connectin
 
 ### Calendar Setup (Claude Code)
 
-If you use Google Calendar:
+A working Google Calendar script is included at `scripts/google-calendar.sh`. Setup:
 
-1. Enable the Google Calendar API in your Google Cloud project
-2. Create OAuth credentials (Desktop app type)
-3. Get a refresh token via the OAuth flow
-4. Create a shell script that queries your upcoming events:
-
-```bash
-#!/bin/bash
-# scripts/calendar.sh — queries Google Calendar API
-DAYS_AHEAD=${1:-2}
-# ... (see Google Calendar API quickstart for full implementation)
-```
-
-5. Add the script path to `.coach/profile.md` Data Sources table
+1. Create a Google Cloud project and enable the Calendar API
+2. Create OAuth 2.0 credentials (Desktop app type)
+3. Add `http://localhost:3000/callback` as an authorized redirect URI
+4. Get a refresh token (any OAuth2 flow requesting `calendar.readonly` scope)
+5. Create `scripts/.env` with your credentials:
+   ```
+   GOOGLE_CLIENT_ID=your_client_id
+   GOOGLE_CLIENT_SECRET=your_client_secret
+   GOOGLE_REFRESH_TOKEN=your_refresh_token
+   ```
+6. Edit the `CALENDARS` array in the script with your email addresses
+7. Test: `bash scripts/google-calendar.sh 2`
+8. Add to `.coach/profile.md` Data Sources:
+   ```
+   | Calendar | bash scripts/google-calendar.sh 2 | Next 48hrs of events |
+   ```
 
 ### Calendar (Claude Desktop / Cowork)
 
