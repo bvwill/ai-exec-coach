@@ -216,4 +216,4 @@ Found a framework that should be included? Built an integration for a tool? Open
 
 ## License
 
-CC BY-NC 4.0. Free to use, modify, and share for personal and non-commercial purposes. You may not sell this, offer it as a paid service, or bundle it with commercial products. For commercial licensing, contact willchat@brightleaventures.com.
+CC BY-NC 4.0. Free to use, modify, and share for personal and non-commercial purposes. You may not sell this, offer it as a paid service, or bundle it with commercial products. For commercial licensing, contact will@brightleaventures.com.
